@@ -2,6 +2,15 @@ require("dotenv").config();
 
 const express = require('express');
 const app = express();
+
+app.use((req, res, next) => {
+    console.log(
+        `${new Date().toISOString()} - ${req.method} ${req.url}`
+    );
+
+    next();
+});
+
 const PORT = process.env.PORT || 3000;
 
 // Middleware
@@ -56,3 +65,5 @@ app.use((req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+
+
